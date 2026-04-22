@@ -1,0 +1,23 @@
+name: Stop Apache Service Labo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  restart:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Add host key
+        run: |
+          ssh-keyscan -H EPGLABOWDS >> ~/.ssh/known_hosts
+
+      - name: Restart service
+        run: |
+          ssh -tt Wdesmet@EPGLABOWDS "sudo systemctl stop httpd_easypay.service"
