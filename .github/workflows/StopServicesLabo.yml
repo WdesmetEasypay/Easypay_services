@@ -16,8 +16,8 @@ jobs:
 
       - name: Add host key
         run: |
-          ssh-keyscan -H EPGLABOWDS >> ~/.ssh/known_hosts
+          ssh-keyscan -H 172.17.100.39 >> ~/.ssh/known_hosts
 
       - name: Stop service
         run: |
-          ssh -tt Wdesmet@EPGLABOWDS "sudo systemctl stop httpd_easypay.service"
+          ssh -tt Wdesmet@172.17.100.39 "sudo systemctl stop httpd_easypay.service"
