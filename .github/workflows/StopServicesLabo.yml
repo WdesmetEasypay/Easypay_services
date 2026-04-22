@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  restart:
-    runs-on: Oracle Linux Server
+  stop:
+    runs-on: ubuntu-latest
 
     steps:
       - name: Setup SSH key
@@ -18,6 +18,6 @@ jobs:
         run: |
           ssh-keyscan -H EPGLABOWDS >> ~/.ssh/known_hosts
 
-      - name: stop service
+      - name: Stop service
         run: |
           ssh -tt Wdesmet@EPGLABOWDS "sudo systemctl stop httpd_easypay.service"
